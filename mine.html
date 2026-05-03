@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MineResources - Minecraft Texture Packs</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: rgba(0,0,0,0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1rem 0;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #4ade80;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .logo i {
+            font-size: 2rem;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            background: #4ade80;
+            color: black;
+            transform: translateY(-2px);
+        }
+
+        /* Page Content */
+        .page-content {
+            padding-top: 100px;
+            min-height: 100vh;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 4rem 0;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            color: white;
+        }
+
+        /* BUTTONS */
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #4ade80, #22c55e);
+            color: black;
+            box-shadow: 0 5px 15px rgba(74, 222, 128, 0.4);
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px rgba(74, 222, 128, 0.6);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+            margin-left: 1rem;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: black;
+        }
+
+        .btn-large {
+            width: 100%;
+            padding: 18px;
+            font-size: 1.2rem;
+        }
+
+        /* Stats */
+        .stats {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 3rem 0;
+            margin: 3rem 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 3rem;
+            background: linear-gradient(45deg, #4ade80, #22c55e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-item p {
+            color: white;
+            opacity: 0.9;
+            font-size: 1.1rem;
+        }
+
+        /* Packs Grid */
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .packs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .pack-card {
+            background: rgba(255,255,255,0.95);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .pack-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.25);
+        }
+
+        .pack-preview {
+            height: 220px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pack-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .pack-card:hover .pack-preview img {
+            transform: scale(1.1);
+        }
+
+        .pack-info {
+            padding: 1.8rem;
+        }
+
+        .pack-title {
+            font-size: 1.4rem;
+            margin-bottom: 0.8rem;
+            color: #1f2937;
+            font-weight: 700;
+        }
+
+        .pack-desc {
+            color: #6b7280;
+            margin-bottom: 1.2rem;
+            line-height: 1.6;
+        }
+
+        .pack-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .version-tag {
+            background: #4ade80;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .download-count {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #6b7280;
+            font-weight: 500;
+        }
+
+        .download-btn {
+            width: 100%;
+            background: linear-gradient(45deg, #4ade80, #22c55e);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            transition: all 0.3s;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(74, 222, 128, 0.4);
+        }
+
+        /* FORM ELEMENTS WITH SHADOW EFFECT */
+        .upload-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.95);
+            padding: 3rem;
+            border-radius: 25px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        }
+
+        .upload-container h1 {
+            text-align: center;
+            color: #1f2937;
+            margin-bottom: 2rem;
+            font-size: 2.2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.8rem;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.7rem;
+            font-weight: 600;
+            color: #374151;
+            font-size: 1rem;
+        }
+
+        /* MAGIC SHADOW INPUTS */
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid #e5e7eb;
+            border-radius: 18px;
+            font-size: 1rem;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            font-family: inherit;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* FOCUS SHADOW EFFECT */
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #4ade80;
+            box-shadow: 
+                0 0 0 4px rgba(74, 222, 128, 0.2),
+                0 20px 40px rgba(74, 222, 128, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            transform: translateY(-2px);
+            background: rgba(255, 255, 255, 1);
+        }
+
+        /* INPUT BACKGROUND SHADOW */
+        .form-group {
+            background: linear-gradient(145deg, rgba(255,255,255,0.8), rgba(248,250,252,0.6));
+            padding: 2px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            border-radius: 16px;
+            background: rgba(255,255,255,1);
+        }
+
+        .form-group:focus-within {
+            background: linear-gradient(145deg, rgba(74,222,128,0.2), rgba(34,197,94,0.1));
+            box-shadow: 
+                0 0 0 1px rgba(74,222,128,0.3),
+                0 15px 35px rgba(74,222,128,0.25);
+        }
+
+        /* VERSION INPUT SPECIAL */
+        .version-input-group {
+            position: relative;
+            background: linear-gradient(145deg, rgba(255,255,255,0.8), rgba(248,250,252,0.6));
+            padding: 2px;
+            border-radius: 20px;
+        }
+
+        .version-input-group i {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9ca3af;
+            z-index: 2;
+            transition: color 0.3s;
+        }
+
+        #minecraftVersion {
+            padding: 16px 20px 16px 55px !important;
+            font-family: 'Courier New', monospace;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-align: center;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+        }
+
+        .version-input-group:focus-within i {
+            color: #4ade80;
+        }
+
+        /* Images Container */
+        .images-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .image-upload-area {
+            border: 3px dashed #d1d5db;
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            background: #f9fafb;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            aspect-ratio: 4/3;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 180px;
+        }
+
+        .image-upload-area:hover {
+            border-color: #4ade80;
+            background: #f0fdf4;
+            box-shadow: 0 10px 25px rgba(74,222,128,0.2);
+        }
+
+        .image-upload-area.full {
+            border-color: #10b981;
+            background: #ecfdf5;
+            box-shadow: 0 10px 25px rgba(16,185,129,0.3);
+        }
+
+        .image-upload-area i {
+            font-size: 2rem;
+            color: #9ca3af;
+            margin-bottom: 0.5rem;
+        }
+
+        .image-upload-area input[type="file"] {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .image-preview {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        .image-remove {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: rgba(239,68,68,0.95);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .image-label {
+            font-weight: 500;
+            color: #374151;
+            margin-top: 0.5rem;
+        }
+
+        .required-indicator {
+            color: #ef4444;
+            font-weight: bold;
+        }
+
+        .image-count {
+            text-align: center;
+            margin-top: 1rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            padding: 0.8rem;
+            border-radius: 10px;
+            background: #f3f4f6;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .image-count.complete {
+            background: linear-gradient(45deg, #10b981, #059669);
+            color: white;
+            box-shadow: 0 8px 25px rgba(16,185,129,0.4);
+        }
+
+        .image-count.incomplete {
+            background: #fee2e2;
+            color: #dc2626;
+            box-shadow: 0 4px 15px rgba(220,38,38,0.2);
+        }
+
+        .file-info {
+            font-size: 0.9rem;
+            color: #6b7280;
+            margin-top: 0.5rem;
+        }
+
+        /* Filters */
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .filter-btn {
+            padding: 12px 24px;
+            border: 2px solid rgba(255,255,255,0.5);
+            background: transparent;
+            color: white;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: #4ade80;
+            border-color: #4ade80;
+            color: black;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(74,222,128,0.4);
+        }
+
+        /* Success Message */
+        .success-message {
+            background: linear-gradient(45deg, #4ade80, #22c55e);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 2rem;
+            display: none;
+            animation: slideIn 0.5s ease-out;
+            box-shadow: 0 20px 40px rgba(74,222,128,0.4);
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-menu { gap: 1rem; flex-wrap: wrap; }
+            .hero h1 { font-size: 2.2rem; }
+            .packs-grid { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+            .filters { flex-direction: column; align-items: center; }
+            .images-container { grid-template-columns: 1fr; gap: 1rem; }
+        }
+
+        /* Page Transitions */
+        .page { display: none; animation: fadeIn 0.5s ease-in; }
+        .page.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo" onclick="showPage('home')">
+                <i class="fab fa-minecraft"></i>
+                <span>MineResources</span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="#" onclick="showPage('home')" id="nav-home">Home</a></li>
+                <li><a href="#" onclick="showPage('packs')" id="nav-packs">Texture Packs</a></li>
+                <li><a href="#" onclick="showPage('upload')" id="nav-upload">Upload</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="page-content">
+        <!-- Home Page -->
+        <div id="home" class="page active">
+            <section class="hero">
+                <div class="container">
+                    <h1>Share Your Minecraft Creations</h1>
+                    <p>Discover amazing texture packs, mods, skins & tools created by the community. Upload your own creations and reach thousands of players!</p>
+                    <div style="margin-top: 2rem;">
+                        <a href="#" class="btn btn-primary" onclick="showPage('packs')">Browse Texture Packs</a>
+                        <a href="#" class="btn btn-secondary" onclick="showPage('upload')">Upload Your Pack</a>
+                    </div>
+                </div>
+            </section>
+
+            <section class="stats">
+                <div class="container">
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <h3 id="totalPacks">3</h3>
+                            <p>Texture Packs</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3 id="totalDownloads">28.4K</h3>
+                            <p>Total Downloads</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>5.2K</h3>
+                            <p>Active Creators</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="container">
+                <h2 class="section-title">🔥 Popular Texture Packs</h2>
+                <div class="packs-grid" id="featuredPacks"></div>
+            </section>
+        </div>
+
+        <!-- Texture Packs Page -->
+        <div id="packs" class="page">
+            <section class="hero" style="padding: 2rem 0 1rem;">
+                <div class="container">
+                    <h1 style="font-size: 2.5rem;">All Texture Packs</h1>
+                    <div class="filters">
+                        <button class="filter-btn active" data-sort="downloads">Most Downloaded</button>
+                        <button class="filter-btn" data-sort="newest">Newest First</button>
+                        <button class="filter-btn" data-sort="name">A-Z</button>
+                    </div>
+                </div>
+            </section>
+            <div class="container">
+                <div class="packs-grid" id="allPacks"></div>
+            </div>
+        </div>
+
+        <!-- Upload Page -->
+        <div id="upload" class="page">
+            <div class="container">
+                <div class="success-message" id="successMessage">
+                    <i class="fas fa-check-circle" style="font-size: 2rem; margin-bottom: 1rem;"></i>
+                    <h3>✅ Texture Pack Uploaded Successfully!</h3>
+                    <p>3 images + ZIP file + version uploaded. Your pack will appear in the list after moderation.</p>
+                </div>
+                
+                <div class="upload-container">
+                    <h1><i class="fas fa-cloud-upload-alt" style="color: #4ade80;"></i> Upload Texture Pack</h1>
+                    <form id="uploadForm">
+                        <div class="form-group">
+                            <label><i class="fas fa-tag"></i> Pack Name <span class="required-indicator">*</span></label>
+                            <input type="text" id="packName" placeholder="Enter your texture pack name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label><i class="fas fa-align-left"></i> Description <span class="required-indicator">*</span></label>
+                            <textarea id="packDesc" rows="4" placeholder="Describe your texture pack in detail..." required></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label><i class="fas fa-images"></i> Gallery Images <span class="required-indicator">* Exactly 3 images required</span></label>
+                            <div class="images-container" id="imagesContainer"></div>
+                            <div class="image-count incomplete" id="imageCount">0/3 images - Upload all 3 images to continue</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label><i class="fas fa-file-archive"></i> Texture Pack ZIP File (.zip) <span class="required-indicator">*</span></label>
+                            <input type="file" id="packFile" accept=".zip">
+                            <div class="file-info" id="packFileInfo"></div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label><i class="fas fa-gamepad"></i> Minecraft Version <span class="required-indicator">*</span></label>
+                            <div class="version-input-group">
+                                <i class="fas fa-tag"></i>
+                                <input type="text" id="minecraftVersion" placeholder="1.20.4" maxlength="10" pattern="[0-9.]+"
+                                       title="Enter version like: 1.20.4, 1.19.2, 1.16.5" required>
+                            </div>
+                            <small style="color: #6b7280; font-style: italic;">Examples: 1.20.4, 1.19.2, 1.16.5, 1.21, 1.8.9</small>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-large" id="submitBtn" disabled>
+                            <i class="fas fa-times-circle"></i> Upload Pack (3 Images + Version Required)
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let texturePacks = [
+            {id: 1, name: "Faithful 128x", desc: "High resolution faithful texture pack", downloads: 12543, version: "1.20.4", 
+             preview: "https://images.unsplash.com/photo-1592878797430-3b8d959f8d32?w=400&h=220&fit=crop", file: "faithful-128x.zip", date: "2024-03-15"},
+            {id: 2, name: "PureBDcraft", desc: "Colorful cartoon style texture pack", downloads: 9876, version: "1.20", 
+             preview: "https://images.unsplash.com/photo-1540979388789-6cee28a1cdc9?w=400&h=220&fit=crop", file: "purebdcraft.zip", date: "2024-03-10"},
+            {id: 3, name: "Default Improved", desc: "Enhanced default textures", downloads: 6543, version: "1.19.2", 
+             preview: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=400&h=220&fit=crop", file: "default-improved.zip", date: "2024-03-05"}
+        ];
+
+        let uploadedImages = [null, null, null];
+
+        document.addEventListener('DOMContentLoaded', function() {
+            initApp();
+            createImageUploadAreas();
+        });
+
+        function initApp() {
+            loadFeaturedPacks();
+            loadAllPacks('downloads');
+            setupEventListeners();
+        }
+
+        function createImageUploadAreas() {
+            const container = document.getElementById('imagesContainer');
+            container.innerHTML = `
+                <div class="image-upload-area" data-index="0">
+                    <button class="image-remove" onclick="removeImage(0)" title="Remove"><i class="fas fa-times"></i></button>
+                    <i class="fas fa-image"></i><div>Image 1</div><div class="image-label">Main Preview</div>
+                    <input type="file" accept="image/*" onchange="handleImageUpload(event, 0)">
+                </div>
+                <div class="image-upload-area" data-index="1">
+                    <button class="image-remove" onclick="removeImage(1)" title="Remove"><i class="fas fa-times"></i></button>
+                    <i class="fas fa-image"></i><div>Image 2</div><div class="image-label">Gallery Image</div>
+                    <input type="file" accept="image/*" onchange="handleImageUpload(event, 1)">
+                </div>
+                <div class="image-upload-area" data-index="2">
+                    <button class="image-remove" onclick="removeImage(2)" title="Remove"><i class="fas fa-times"></i></button>
+                    <i class="fas fa-image"></i><div>Image 3</div><div class="image-label">Gallery Image</div>
+                    <input type="file" accept="image/*" onchange="handleImageUpload(event, 2)">
+                </div>
+            `;
+            updateImageCount();
+        }
+
+        function handleImageUpload(event, index) {
+            const file = event.target.files[0];
+            const uploadArea = event.target.closest('.image-upload-area');
+            
+            if (file && file.size <= 5 * 1024 * 1024) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    uploadedImages[index] = {file, preview: e.target.result};
+                    uploadArea.innerHTML = `
+                        <button class="image-remove" onclick="removeImage(${index})" title="Remove">
+                            <i class="fas fa-times"></i>
+                        </button>
+                        <img src="${e.target.result}" class="image-preview" alt="Preview">
+                        <div class="image-label">Image ${index + 1} ✓</div>
+                    `;
+                    uploadArea.classList.add('full');
+                    updateImageCount();
+                };
+                reader.readAsDataURL(file);
+            } else {
+                alert('Image must be less than 5MB');
+                event.target.value = '';
+            }
+        }
+
+        function removeImage(index) {
+            uploadedImages[index] = null;
+            createImageUploadAreas();
+        }
+
+        function updateImageCount() {
+            const validImages = uploadedImages.filter(img => img !== null).length;
+            const countEl = document.getElementById('imageCount');
+            const submitBtn = document.getElementById('submitBtn');
+            const versionInput = document.getElementById('minecraftVersion');
+            
+            countEl.textContent = `${validImages}/3 images`;
+            countEl.className = validImages === 3 ? 'image-count complete' : 'image-count incomplete';
+            
+            const hasVersion = versionInput.value.trim().length > 0;
+            submitBtn.disabled = !(validImages === 3 && hasVersion);
+            
+            if (validImages === 3 && hasVersion) {
+                submitBtn.innerHTML = '<i class="fas fa-rocket"></i> 🚀 Upload Pack (Ready!)';
+                submitBtn.classList.add('btn-primary');
+            } else {
+                submitBtn.innerHTML = '<i class="fas fa-times-circle"></i> Upload Pack (3 Images + Version Required)';
+                submitBtn.classList.remove('btn-primary');
+            }
+        }
+
+        function setupEventListeners() {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    loadAllPacks(this.dataset.sort);
+                });
+            });
+
+            document.getElementById('packFile').addEventListener('change', handlePackUpload);
+            document.getElementById('minecraftVersion').addEventListener('input', updateImageCount);
+        }
+
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            document.querySelectorAll('.nav-menu a').forEach(link => link.classList.remove('active'));
+            document.getElementById(`nav-${pageId}`).classList.add('active');
+            if (pageId === 'home') updateStats();
+        }
+
+        function createPackCard(pack) {
+            return `
+                <div class="pack-card" onclick="downloadPack(${pack.id})">
+                    <div class="pack-preview">
+                        <img src="${pack.preview}" alt="${pack.name}" onerror="this.src='https://via.placeholder.com/400x220/4ade80/ffffff?text=${encodeURIComponent(pack.name)}'">
+                    </div>
+                    <div class="pack-info">
+                        <h3 class="pack-title">${pack.name}</h3>
+                        <p class="pack-desc">${pack.desc}</p>
+                        <div class="pack-meta">
+                            <span class="version-tag">MC ${pack.version}</span>
+                            <div class="download-count">
+                                <i class="fas fa-download"></i> ${pack.downloads.toLocaleString()} downloads
+                            </div>
+                        </div>
+                        <a href="#" class="download-btn" onclick="event.stopPropagation(); downloadPack(${pack.id}); return false;">
+                            <i class="fas fa-download"></i> Download Now
+                        </a>
+                    </div>
+                </div>
+            `;
+        }
+
+        function loadFeaturedPacks() {
+            const topPacks = texturePacks.slice(0, 3).sort((a, b) => b.downloads - a.downloads);
+            document.getElementById('featuredPacks').innerHTML = topPacks.map(createPackCard).join('');
+        }
+
+        function loadAllPacks(sortBy) {
+            let sortedPacks = [...texturePacks];
+            switch(sortBy) {
+                case 'downloads': sortedPacks.sort((a, b) => b.downloads - a.downloads); break;
+                case 'newest': sortedPacks.sort((a, b) => new Date(b.date) - new Date(a.date)); break;
+                case 'name': sortedPacks.sort((a, b) => a.name.localeCompare(b.name)); break;
+            }
+            document.getElementById('allPacks').innerHTML = sortedPacks.map(createPackCard).join('');
+        }
+
+        function downloadPack(id) {
+            const pack = texturePacks.find(p => p.id === id);
+            if (pack) {
+                pack.downloads++;
+                updateStats();
+                const link = document.createElement('a');
+                link.href = pack.preview;
+                link.download = pack.file;
+                link.click();
+                showNotification(`Downloaded ${pack.name}! 🎉`);
+            }
+        }
+
+        function updateStats() {
+            document.getElementById('totalPacks').textContent = texturePacks.length;
+            document.getElementById('totalDownloads').textContent = 
+                texturePacks.reduce((sum, pack) => sum + pack.downloads, 0).toLocaleString();
+        }
+
+        function handlePackUpload(e) {
+            const file = e.target.files[0];
+            const fileInfo = document.getElementById('packFileInfo');
+            if (file) {
+                if (file.size > 100 * 1024 * 1024) {
+                    alert('Texture pack must be less than 100MB');
+                    e.target.value = '';
+                    return;
+                }
+                fileInfo.textContent = `${file.name} (${(file.size/1024/1024).toFixed(1)}MB)`;
+            }
+        }
+
+        document.getElementById('uploadForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const validImages = uploadedImages.filter(img => img !== null);
+            const version = document.getElementById('minecraftVersion').value.trim();
+            
+            if (validImages.length !== 3) return alert('Exactly 3 images are required!');
+            if (!version) return alert('Minecraft version is required!');
+            
+            const formData = {
+                name: document.getElementById('packName').value,
+                desc: document.getElementById('packDesc').value,
+                version: version,
+                images: validImages,
+                packFile: document.getElementById('packFile').files[0]
+            };
+            
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Uploading...';
+            submitBtn.disabled = true;
+            
+            setTimeout(() => {
+                const newPack = {
+                    id: Date.now(),
+                    name: formData.name,
+                    desc: formData.desc,
+                    version: formData.version,
+                    downloads: 0,
+                    preview: formData.images[0].preview,
+                    file: formData.packFile.name,
+                    date: new Date().toISOString().split('T')[0]
+                };
+                
+                texturePacks.unshift(newPack);
+                updateStats();
+                showSuccessMessage();
+                
+                this.reset();
+                uploadedImages = [null, null, null];
+                createImageUploadAreas();
+                document.getElementById('packFileInfo').textContent = '';
+                
+                submitBtn.innerHTML = '<i class="fas fa-rocket"></i> 🚀 Upload Pack (Ready!)';
+                
+                showNotification(`✅ Pack "${formData.name}" uploaded for MC ${formData.version}! 🎉`);
+            }, 2500);
+        });
+
+        function showSuccessMessage() {
+            const successMsg = document.getElementById('successMessage');
+            successMsg.style.display = 'block';
+            setTimeout(() => successMsg.style.display = 'none', 5000);
+        }
+
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed; top: 120px; right: 20px; background: linear-gradient(45deg, #4ade80, #22c55e); 
+                color: white; padding: 1rem 1.5rem; border-radius: 15px; 
+                box-shadow: 0 15px 35px rgba(74,222,128,0.5); z-index: 2000; font-weight: 500;
+            `;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            setTimeout(() => notification.remove(), 4000);
+        }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="./app.js"></script>
+</body>
+</html>
